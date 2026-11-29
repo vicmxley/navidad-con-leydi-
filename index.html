@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123b2e">
+<title>Navidad contigo, Leydi ❤️</title>
+<style>
+:root{--green:#123b2e;--green2:#1c5742;--red:#8f2638;--gold:#e8c879;--cream:#fff7e8}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--cream);background:radial-gradient(circle at top,#286448 0,#123b2e 48%,#091f19 100%);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:38px 38px}
+header{text-align:center;padding:36px 18px 18px}
+.kicker{letter-spacing:4px;text-transform:uppercase;color:var(--gold);font:12px Arial,sans-serif}
+h1{font-size:clamp(34px,8vw,58px);margin:12px 0;color:#fff0ca;text-shadow:0 3px 18px #0008}
+.subtitle{font-size:17px;max-width:620px;margin:0 auto;color:#f8e9d2;line-height:1.6}
+.hero{width:min(88%,680px);margin:20px auto 28px;border:3px solid var(--gold);border-radius:22px;overflow:hidden;box-shadow:0 12px 35px #0007;background:#244d3d}
+.hero img{display:block;width:100%;max-height:420px;object-fit:cover;min-height:210px}
+.hero figcaption{text-align:center;padding:13px;color:#ffe9b5;font-size:17px}
+.music{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:18px auto 30px;padding:0 16px}
+button{font:inherit;cursor:pointer}
+.music button,.close{border:1px solid var(--gold);border-radius:999px;background:var(--red);color:white;padding:11px 18px}
+.music small{color:#f6dfb0;font:13px Arial,sans-serif}
+.calendar{width:min(920px,92%);margin:0 auto 50px;display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.day{min-height:108px;border:1px solid #e8c87999;border-radius:16px;background:linear-gradient(145deg,#a63243,#671d2b);color:#fff4db;box-shadow:0 6px 15px #0004;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .18s,filter .18s}
+.day:hover{transform:translateY(-4px);filter:brightness(1.12)}
+.day .num{font:bold 30px Arial,sans-serif;color:#ffe2a0}
+.day .label{font-size:13px;margin-top:6px}
+.day.special{background:linear-gradient(145deg,#e8c879,#9b6c2d);color:#3a2410}
+.day.special .num{color:#4c2b17}
+footer{text-align:center;color:#e9d6ae;padding:0 18px 35px;font-size:14px}
+.modal{position:fixed;inset:0;background:#06150feF;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
+.modal.show{display:flex}
+.letter{width:min(620px,100%);max-height:90vh;overflow:auto;background:var(--cream);color:#4b2b25;border:4px double #c49b4b;border-radius:22px;padding:25px;box-shadow:0 20px 60px #0009;text-align:center}
+.letter h2{color:#8f2638;font-size:30px;margin:8px 0 12px}
+.letter p{line-height:1.65;font-size:17px}
+.audio-box{background:#f1e3c9;border-radius:14px;padding:16px;margin:20px 0}
+audio{width:100%}
+.close{background:#173f30;margin-top:12px}
+@media(max-width:560px){.calendar{grid-template-columns:repeat(3,1fr);gap:9px}.day{min-height:94px}.day .num{font-size:25px}.hero img{min-height:180px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">Un diciembre lleno de amor</div>
+  <h1>Navidad contigo, Leydi ❤️</h1>
+  <p class="subtitle">Ve abriendo cada sobrecito y descubre una pequeña sorpresa preparada para ti.</p>
+</header>
+
+<figure class="hero">
+  <!-- Coloca la foto de ustedes en esta misma carpeta con el nombre foto-ustedes.jpg -->
+  <img src="foto-ustedes.jpg" alt="Una fotografía de Leydi y Victor"
+       onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+  <div style="display:none;padding:55px 18px;text-align:center;color:#ffe9b5">
+    <div style="font-size:42px">📸 ❤️</div>
+    <p>Tu foto especial irá aquí.<br>Guárdala como <b>foto-ustedes.jpg</b> en esta carpeta.</p>
+  </div>
+  <figcaption>Mi lugar favorito siempre será a tu lado.</figcaption>
+</figure>
+
+<div class="music">
+  <button id="musicButton" type="button">▶ Reproducir música de fondo</button>
+  <small>“La gloria eres tú” — Pedro Infante</small>
+  <audio id="backgroundMusic" loop preload="none">
+    <source src="gloria-eres-tu-pedro-infante.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<main class="calendar" aria-label="Calendario de adviento">
+  <button class="day" data-day="1"><span class="num">1</span><span class="label">Sobre sorpresa</span></button>
+  <button class="day" data-day="2"><span class="num">2</span><span class="label">Sobre sorpresa</span></button>
+  <button class="day" data-day="3"><span class="num">3</span><span class="label">Sobre sorpresa</span></button>
+  <button class="day" data-day="4"><span class="num">4</span><span class="label">Sobre sorpresa</span></button>
+  <button class="day" data-day="5"><span class="num">5</span><span class="label">Sobre sorpresa</span></button>
+  <button class="day" data-day="6"><span class="num">6</span><span class="label">Sobre sorpresa</span></button>
+  <button class="day" data-day="7"><span class="num">7</span><span class="label">Sobre sorpresa</span></button>
+  <button class="day" data-day="8"><span class="num">8</span><span class="label">Sobre sorpresa</span></button>
+  <button class="day" data-day="9"><span class="num">9</span><span class="label">Sobre sorpresa</span></button>
+  <button class="day" data-day="10"><span class="num">10</span><span class="label">Sobre sorpresa</span></button>
+  <button class="day" data-day="11"><span class="num">11</span><span class="label">Sobre sorpresa</span></button>
+  <button class="day" data-day="12"><span class="num">12</span><span class="label">Sobre sorpresa</span></button>
+  <button class="day" data-day="13"><span class="num">13</span><span class="label">Sobre sorpresa</span></button>
+  <button class="day" data-day="14"><span class="num">14</span><span class="label">Sobre sorpresa</span></button>
+  <button class="day" data-day="15"><span class="num">15</span><span class="label">Sobre sorpresa</span></button>
+  <button class="day" data-day="16"><span class="num">16</span><span class="label">Sobre sorpresa</span></button>
+  <button class="day" data-day="17"><span class="num">17</span><span class="label">Sobre sorpresa</span></button>
+  <button class="day special" data-day="18"><span class="num">18 ❤️</span><span class="label">Una carta en mi voz</span></button>
+  <button class="day" data-day="19"><span class="num">19</span><span class="label">Sobre sorpresa</span></button>
+  <button class="day" data-day="20"><span class="num">20</span><span class="label">Sobre sorpresa</span></button>
+  <button class="day" data-day="21"><span class="num">21</span><span class="label">Sobre sorpresa</span></button>
+  <button class="day" data-day="22"><span class="num">22</span><span class="label">Sobre sorpresa</span></button>
+  <button class="day" data-day="23"><span class="num">23</span><span class="label">Sobre sorpresa</span></button>
+  <button class="day" data-day="24"><span class="num">24</span><span class="label">Nochebuena ✨</span></button>
+</main>
+
+<div class="modal" id="day18Modal" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+  <section class="letter">
+    <div style="font-size:38px">💌</div>
+    <h2 id="letterTitle">Para mi Leydi hermosa</h2>
+    <p>Mi amor, preparé este sobrecito especialmente para ti. Quiero que escuches mi voz y recibas este pequeño detalle hecho con todo mi cariño.</p>
+    <p><b>Presiona reproducir para escuchar mi mensaje. ❤️</b></p>
+    <div class="audio-box">
+      <audio id="voiceMessage" controls preload="metadata">
+        <source src="audio-dia-18.m4a" type="audio/mp4">
+        Tu navegador no puede reproducir este audio.
+      </audio>
+    </div>
+    <p>Con cariño, Victor. Que este sea uno de muchos diciembres juntos. 🎄</p>
+    <button class="close" id="closeModal" type="button">Cerrar sobre</button>
+  </section>
+</div>
+
+<footer>Hecho con mucho cariño para Leydi · Victor ❤️</footer>
+<script>
+const modal = document.getElementById('day18Modal');
+const voice = document.getElementById('voiceMessage');
+document.querySelectorAll('.day').forEach(button => {
+  button.addEventListener('click', () => {
+    if (button.dataset.day === '18') {
+      modal.classList.add('show');
+    } else {
+      alert('Este sobrecito pronto tendrá una sorpresa. ❤️');
+    }
+  });
+});
+document.getElementById('closeModal').addEventListener('click', () => {
+  modal.classList.remove('show');
+  voice.pause();
+  voice.currentTime = 0;
+});
+modal.addEventListener('click', event => {
+  if (event.target === modal) {
+    modal.classList.remove('show');
+    voice.pause();
+    voice.currentTime = 0;
+  }
+});
+const music = document.getElementById('backgroundMusic');
+const musicButton = document.getElementById('musicButton');
+musicButton.addEventListener('click', async () => {
+  if (music.paused) {
+    try {
+      await music.play();
+      musicButton.textContent = '❚❚ Pausar música de fondo';
+    } catch {
+      alert('Agrega el archivo gloria-eres-tu-pedro-infante.mp3 a esta carpeta para reproducir la música.');
+    }
+  } else {
+    music.pause();
+    musicButton.textContent = '▶ Reproducir música de fondo';
+  }
+});
+</script>
+</body>
+</html>
